@@ -6,6 +6,18 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.6.1] - 2026-11-26
+
+### Fixed
+
+- **`prompts/list` sent `arguments` as a JSON object.** Magento DI builds the
+  prompt arguments in `di.xml` as a keyed array (`<item name="query">`), and
+  `json_encode` writes that as an object. MCP needs an array, so strict
+  clients rejected the reply (Glama: "expected array, received object" at
+  `prompts.1.arguments`). `StorePrompt::getArguments()` and `prompts/list`
+  now return a list. Also fixes the reorder prompts from
+  `angeo/module-mcp-reorder`.
+
 ## [2.6.0] - 2026-11-23
 
 ### Added

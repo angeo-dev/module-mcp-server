@@ -63,7 +63,9 @@ class StorePrompt implements PromptInterface
 
     public function getArguments(): array
     {
-        return $this->arguments;
+        // di.xml gives a keyed array (<item name="query">), and json_encode
+        // writes a keyed array as an object. MCP needs a JSON array here.
+        return array_values($this->arguments);
     }
 
     public function isAvailable(StoreInterface $store): bool

@@ -421,8 +421,11 @@ class McpServer
                 'title'       => $prompt->getTitle($store),
                 'description' => $prompt->getDescription($store),
             ];
-            if ($prompt->getArguments() !== []) {
-                $descriptor['arguments'] = $prompt->getArguments();
+            // array_values: a third-party prompt may return a keyed array,
+            // which would be sent as a JSON object and break the MCP schema.
+            $arguments = array_values($prompt->getArguments());
+            if ($arguments !== []) {
+                $descriptor['arguments'] = $arguments;
             }
             $prompts[] = $descriptor;
         }
